@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Volunteer With NYTDC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#060D1F;--navy2:#0D1730;
+  --border:#E4E6EB;--text:#111827;--text2:#6B7280;--text3:#9CA3AF;
+  --bg:#F9FAFB;--white:#FFFFFF;--yellow:#FFD600;
+  --detail-w:500px;
+  --font-h:'Syne',sans-serif;--font-b:'Inter',sans-serif;
+  --r:10px;--rs:6px;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-b);background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column}
+.topbar{background:#1A0E10;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 1.75rem;height:58px;position:sticky;top:0;z-index:300;border-bottom:1px solid rgba(239,146,115,0.12);flex-shrink:0}
+.logo{font-family:var(--font-h);font-size:1rem;font-weight:800;letter-spacing:-0.01em;color:#fff;display:flex;align-items:center;gap:0.5rem}
+
+.topbar-right{display:flex;align-items:center;gap:1rem}
+.topbar-tag{font-size:0.72rem;color:rgba(255,255,255,0.45);font-weight:500;letter-spacing:0.03em}
+.topbar-btn{background:#C71943;color:#fff;border:none;padding:0.4rem 1rem;border-radius:100px;font-family:var(--font-h);font-size:0.78rem;font-weight:700;cursor:pointer;text-decoration:none;white-space:nowrap;transition:opacity 0.15s}
+.topbar-btn:hover{opacity:0.85}
+.layout{display:flex;flex:1;min-height:0;position:relative}
+/* sidebar removed */
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.hero{background:linear-gradient(135deg,#2A1210 0%,#1A0E10 100%);color:#fff;padding:2.75rem 2.25rem 2.25rem;border-bottom:1px solid rgba(239,146,115,0.15);position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-120px;left:-80px;width:360px;height:360px;background:radial-gradient(circle,rgba(239,146,115,0.18) 0%,transparent 70%);pointer-events:none}
+.hero::after{content:'';position:absolute;bottom:-80px;right:-60px;width:300px;height:300px;background:radial-gradient(circle,rgba(231,87,96,0.15) 0%,transparent 70%);pointer-events:none}
+.hero-eye{display:inline-flex;align-items:center;gap:0.4rem;font-size:0.68rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;background:rgba(250,216,138,0.12);color:#FAD88A;border:1px solid rgba(250,216,138,0.25);padding:0.25rem 0.7rem;border-radius:100px;margin-bottom:1rem}
+.hero-h{font-family:var(--font-h);font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:800;line-height:1.08;letter-spacing:-0.02em;margin-bottom:0.65rem}
+.hero-h span{background:linear-gradient(90deg,#FAD88A,#EF9273);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:0.9rem;color:rgba(255,255,255,0.5);max-width:460px;line-height:1.65;margin-bottom:1.75rem}
+.hero-stats{display:flex;gap:2rem;flex-wrap:wrap}
+.hs-num{font-family:var(--font-h);font-size:1.5rem;font-weight:800;line-height:1}
+.hs-num.c1{color:#EF9273}
+.hs-num.c2{color:#E75760}
+.hs-num.c3{color:#FAD88A}
+.hs-label{font-size:0.7rem;color:rgba(255,255,255,0.4);margin-top:0.15rem;letter-spacing:0.04em}
+.fbar{background:var(--white);border-bottom:1px solid var(--border);padding:0.7rem 1.75rem;display:flex;align-items:center;gap:0.75rem;position:sticky;top:58px;z-index:200;flex-wrap:wrap}
+.fbar-row{display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;flex:1}
+.sw{position:relative;flex:1;max-width:300px;min-width:160px}
+.si{position:absolute;left:0.65rem;top:50%;transform:translateY(-50%);color:var(--text3);font-size:0.8rem;pointer-events:none}
+.search{width:100%;padding:0.45rem 0.65rem 0.45rem 2rem;border:1px solid var(--border);border-radius:var(--rs);font-family:var(--font-b);font-size:0.82rem;color:var(--text);background:var(--bg);outline:none;transition:border-color 0.12s}
+.search:focus{border-color:#6366F1;background:var(--white)}
+.search::placeholder{color:var(--text3)}
+.chips{display:flex;gap:0.35rem;flex-wrap:wrap}
+.chip{padding:0.28rem 0.7rem;border-radius:100px;border:1px solid var(--border);font-size:0.75rem;font-weight:500;color:var(--text2);background:var(--white);cursor:pointer;transition:all 0.12s;white-space:nowrap}
+.chip:hover{border-color:#6366F1;color:#4F46E5}
+.chip.active{background:var(--navy);border-color:var(--navy);color:#fff}
+.chip.dept-chip.active{background:var(--dc);border-color:var(--dc);color:#fff}
+.chip-divider{width:1px;height:18px;background:var(--border);flex-shrink:0}
+.rc{margin-left:auto;font-size:0.75rem;color:var(--text3);white-space:nowrap}
+.ca{display:flex;flex:1;min-height:0;position:relative}
+.rl{flex:1;min-width:0;overflow-y:auto}
+.dg{padding:1.75rem 1.75rem 0}
+.dg+.dg{padding-top:0.25rem}
+.dgh{display:flex;align-items:center;gap:0.65rem;margin-bottom:0.85rem;padding-bottom:0.7rem;border-bottom:1px solid var(--border)}
+.dg-dot{width:9px;height:9px;border-radius:50%;background:var(--dc);flex-shrink:0}
+.dg-name{font-family:var(--font-h);font-size:0.88rem;font-weight:700;color:var(--text);letter-spacing:-0.01em}
+.dg-cnt{font-size:0.7rem;color:var(--text3);margin-left:auto;font-weight:500}
+.rr{display:flex;align-items:center;gap:0.85rem;padding:0.9rem 1rem;border:1px solid var(--border);border-radius:var(--r);background:var(--white);margin-bottom:0.5rem;cursor:pointer;transition:border-color 0.12s,box-shadow 0.12s,transform 0.1s;position:relative}
+.rr:hover{border-color:color-mix(in srgb,var(--dc) 45%,var(--border));box-shadow:0 2px 10px rgba(0,0,0,0.06);transform:translateY(-1px)}
+.rr.active{border-color:var(--dc);border-left:3px solid var(--dc);background:color-mix(in srgb,var(--dc) 4%,var(--white))}
+.ri{width:38px;height:38px;border-radius:var(--rs);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;background:color-mix(in srgb,var(--dc) 12%,transparent)}
+.rt{font-size:0.88rem;font-weight:600;color:var(--text);margin-bottom:0.2rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rm{display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap}
+.rb{display:inline-flex;align-items:center;font-size:0.65rem;font-weight:600;letter-spacing:0.04em;padding:0.18rem 0.5rem;border-radius:100px;white-space:nowrap}
+.rb-l{background:rgba(255,214,0,0.14);color:#92700A;border:1px solid rgba(255,214,0,0.3)}
+.rb-v{background:rgba(99,102,241,0.1);color:#4338CA;border:1px solid rgba(99,102,241,0.18)}
+.rmi{font-size:0.72rem;color:var(--text3);display:flex;align-items:center;gap:0.2rem}
+.ra{color:var(--text3);font-size:0.85rem;transition:color 0.12s,transform 0.12s;flex-shrink:0;margin-left:auto}
+.rr:hover .ra{color:var(--dc);transform:translateX(2px)}
+.rl-pad{height:3rem}
+.empty{padding:3.5rem 2rem;text-align:center;display:none}
+.empty.on{display:block}
+.empty-icon{font-size:2rem;margin-bottom:0.75rem}
+.empty-t{font-size:0.95rem;font-weight:600;color:var(--text);margin-bottom:0.25rem}
+.empty-s{font-size:0.82rem;color:var(--text2)}
+.dp{width:var(--detail-w);flex-shrink:0;background:var(--white);border-left:1px solid var(--border);display:flex;flex-direction:column;position:sticky;top:58px;height:calc(100vh - 58px);overflow:hidden;transition:width 0.28s cubic-bezier(0.4,0,0.2,1),opacity 0.28s}
+.dp.hidden{width:0;opacity:0;overflow:hidden;border-left:none}
+.dp-inner{flex:1;overflow-y:auto;display:flex;flex-direction:column}
+.dp-hdr{padding:1.5rem 1.5rem 1.1rem;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--white);z-index:10}
+.dp-back{display:flex;align-items:center;gap:0.35rem;font-size:0.75rem;color:var(--text3);cursor:pointer;margin-bottom:1rem;width:fit-content;transition:color 0.12s}
+.dp-back:hover{color:var(--text)}
+.dp-badge{display:inline-flex;align-items:center;gap:0.35rem;font-size:0.65rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;padding:0.22rem 0.6rem;border-radius:100px;background:color-mix(in srgb,var(--dc) 10%,transparent);color:var(--dc);border:1px solid color-mix(in srgb,var(--dc) 22%,transparent);margin-bottom:0.65rem}
+.dp-title{font-family:var(--font-h);font-size:1.3rem;font-weight:800;line-height:1.15;letter-spacing:-0.02em;color:var(--text);margin-bottom:0.5rem}
+.dp-tag{font-size:0.85rem;color:var(--text2);font-style:italic;line-height:1.5;margin-bottom:1rem}
+.dp-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:0.45rem}
+.dp-stat{background:var(--bg);border-radius:var(--rs);padding:0.6rem 0.7rem}
+.dp-sk{font-size:0.62rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text3);margin-bottom:0.2rem}
+.dp-sv{font-size:0.84rem;font-weight:600;color:var(--text)}
+.dp-body{padding:1.4rem 1.5rem;display:flex;flex-direction:column;gap:1.35rem}
+.dp-st{font-size:0.68rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--dc,var(--text3));margin-bottom:0.55rem;display:flex;align-items:center;gap:0.35rem}
+.dp-st::after{content:'';flex:1;height:1px;background:color-mix(in srgb,var(--dc) 18%,var(--border))}
+.dp-p{font-size:0.875rem;color:var(--text2);line-height:1.7}
+.dp-ul{list-style:none;display:flex;flex-direction:column;gap:0.45rem}
+.dp-ul li{display:flex;align-items:flex-start;gap:0.6rem;font-size:0.85rem;color:var(--text2);line-height:1.55}
+.dp-ul li::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--dc);flex-shrink:0;margin-top:0.48rem}
+.dp-cta{margin:0 1.5rem 1.5rem;background:var(--navy);border-radius:var(--r);padding:1.15rem}
+.dp-cta-lbl{font-size:0.65rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:0.45rem}
+.dp-email{font-family:var(--font-h);font-size:0.84rem;font-weight:700;color:var(--yellow);word-break:break-all;margin-bottom:0.65rem;display:block}
+.dp-subj{font-size:0.72rem;color:rgba(255,255,255,0.45);margin-bottom:0.9rem;line-height:1.55}
+.dp-subj code{background:rgba(255,255,255,0.07);padding:0.12rem 0.35rem;border-radius:3px;font-size:0.68rem;color:rgba(255,255,255,0.65)}
+.dp-btn{display:block;width:100%;background:var(--yellow);color:var(--navy);border:none;padding:0.7rem;border-radius:var(--rs);font-family:var(--font-h);font-size:0.85rem;font-weight:700;cursor:pointer;text-align:center;text-decoration:none;transition:opacity 0.12s}
+.dp-btn:hover{opacity:0.87}
+.ap{flex:1;overflow-y:auto;padding:2.25rem 2rem;display:none}
+.ap.on{display:block}
+.ap-hdr{display:flex;align-items:center;gap:0.65rem;margin-bottom:1.75rem}
+.ap-emoji{font-size:1.8rem}
+.ap-title{font-family:var(--font-h);font-size:1.5rem;font-weight:800;letter-spacing:-0.02em;color:var(--text)}
+.ap-sub{font-size:0.9rem;color:var(--text2);line-height:1.65;margin-bottom:1.75rem;max-width:560px}
+.ap-email-card{background:var(--navy);border-radius:var(--r);padding:1.35rem;margin-bottom:1.25rem}
+.ap-el{font-size:0.65rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.38);margin-bottom:0.4rem}
+.ap-ea{font-family:var(--font-h);font-size:1.05rem;font-weight:700;color:var(--yellow);margin-bottom:0.85rem;word-break:break-all;display:block}
+.copy-btn{display:inline-flex;align-items:center;gap:0.35rem;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.65);padding:0.35rem 0.9rem;border-radius:100px;font-size:0.75rem;font-weight:500;cursor:pointer;transition:background 0.12s}
+.copy-btn:hover{background:rgba(255,255,255,0.12)}
+.copy-btn.copied{background:rgba(0,232,122,0.14);color:#00E87A;border-color:rgba(0,232,122,0.22)}
+.subj-card{background:var(--white);border:1px solid var(--border);border-left:3px solid var(--yellow);border-radius:var(--r);padding:1.1rem 1.35rem;margin-bottom:1.25rem}
+.subj-lbl{font-size:0.65rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--text3);margin-bottom:0.35rem}
+.subj-fmt{font-family:var(--font-b);font-size:0.82rem;color:var(--text);background:var(--bg);padding:0.55rem 0.8rem;border-radius:var(--rs);border:1px solid var(--border);display:block;margin-top:0.3rem;line-height:1.5}
+.cl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:0.65rem;margin-bottom:1.25rem}
+.cl-item{display:flex;align-items:flex-start;gap:0.65rem;background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:0.9rem 1rem}
+.cl-icon{font-size:1rem;flex-shrink:0;margin-top:0.05rem}
+.cl-t{font-size:0.84rem;font-weight:600;color:var(--text);margin-bottom:0.18rem}
+.cl-d{font-size:0.78rem;color:var(--text2);line-height:1.5}
+.cl-opt{display:inline-block;font-size:0.6rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--text3);background:var(--bg);border:1px solid var(--border);padding:0.08rem 0.35rem;border-radius:3px;margin-top:0.3rem}
+.ap-note{display:flex;align-items:flex-start;gap:0.65rem;background:color-mix(in srgb,#00E87A 6%,var(--white));border:1px solid rgba(0,232,122,0.2);border-radius:var(--r);padding:1rem 1.15rem;font-size:0.84rem;color:var(--text2);line-height:1.65}
+.ap-note strong{color:#059669}
+.mob-back{display:none;align-items:center;gap:0.4rem;padding:0.7rem 1.1rem;font-size:0.8rem;color:var(--text2);cursor:pointer;border-bottom:1px solid var(--border);background:var(--white)}
+@media(max-width:900px){
+  .dp{position:fixed;top:0;left:0;right:0;bottom:0;width:100%!important;height:100vh;z-index:500;opacity:1!important;transform:translateX(100%);transition:transform 0.28s cubic-bezier(0.4,0,0.2,1);border-left:none}
+  .dp.open{transform:translateX(0)}
+  .dp.hidden{transform:translateX(100%);width:100%!important}
+  .mob-back{display:flex}
+  .fbar{padding:0.65rem 1rem;top:58px}
+  .dg{padding:1.1rem 1rem 0}
+  .ap{padding:1.5rem 1rem}
+  .hero{padding:2rem 1.25rem 1.75rem}
+}
+@media(max-width:640px){
+  .hero-stats{gap:1.25rem}
+  .dp-stats{grid-template-columns:1fr 1fr}
+  .cl-grid{grid-template-columns:1fr}
+  .topbar-tag{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="logo"><img src="logo.png" alt="NYTDC" style="height:30px;width:auto;display:block;"></div>
+  <div class="topbar-right">
+    <span class="topbar-tag">Staten Island, NYC</span>
+    <a class="topbar-btn" onclick="showApply()">📩 How to Apply</a>
+  </div>
+</header>
+
+<div class="layout">
+  <main class="main">
+    <div class="hero">
+      <div class="hero-eye">Open Volunteer Roles</div>
+      <h1 class="hero-h">Build NYTDC<br><span>with us.</span></h1>
+      <p class="hero-sub">16 volunteer roles across 8 departments. Every hour you give helps create a permanent home for Tamil culture in New York City.</p>
+      <div class="hero-stats">
+        <div><div class="hs-num c1">16</div><div class="hs-label">Open Roles</div></div>
+        <div><div class="hs-num c2">8</div><div class="hs-label">Departments</div></div>
+        <div><div class="hs-num c3">2–6</div><div class="hs-label">Hrs / Week</div></div>
+      </div>
+    </div>
+
+    <div class="fbar">
+      <div class="sw">
+        <span class="si">🔍</span>
+        <input class="search" type="search" placeholder="Search roles…" id="searchInput" oninput="filterRoles()">
+      </div>
+      <div class="chip-divider"></div>
+      <div class="chips" id="typeChips">
+        <button class="chip active" data-type="all" onclick="setType(this,'all')">All roles</button>
+        <button class="chip" data-type="lead" onclick="setType(this,'lead')">★ Lead</button>
+        <button class="chip" data-type="volunteer" onclick="setType(this,'volunteer')">◆ Volunteer</button>
+      </div>
+      <div class="chip-divider"></div>
+      <div class="chips" id="deptChips">
+        <!-- filled by JS -->
+      </div>
+      <span class="rc" id="rc">16 roles</span>
+    </div>
+
+    <div class="ca">
+      <div class="rl" id="rl">
+        <div class="empty" id="empty"><div class="empty-icon">🔍</div><div class="empty-t">No roles found</div><div class="empty-s">Try a different search or filter</div></div>
+        <div class="rl-pad"></div>
+      </div>
+
+      <div class="ap" id="apPage">
+        <div class="ap-hdr"><span class="ap-emoji">📩</span><h2 class="ap-title">Volunteer With Us</h2></div>
+        <p class="ap-sub">We're looking for thoughtful, committed individuals who care about contributing to the Tamil community in a meaningful way. If that's you, we'd love to hear from you.</p>
+        <div class="ap-email-card">
+          <div class="ap-el">Send your application to</div>
+          <span class="ap-ea">tamildevelopmentcouncil@gmail.com</span>
+          <button class="copy-btn" id="copyBtn" onclick="copyEmail()">📋 Copy address</button>
+        </div>
+        <div class="subj-card">
+          <div class="subj-lbl">Subject line format</div>
+          <code class="subj-fmt">Volunteer Application – [Role Name] – [First Name] [Last Name]</code>
+        </div>
+        <div class="cl-grid">
+          <div class="cl-item"><span class="cl-icon">👤</span><div><div class="cl-t">Your Full Name</div><div class="cl-d">First and last name.</div></div></div>
+          <div class="cl-item"><span class="cl-icon">🎯</span><div><div class="cl-t">Role You're Applying For</div><div class="cl-d">Name the specific role from this page.</div></div></div>
+          <div class="cl-item"><span class="cl-icon">✍️</span><div><div class="cl-t">Why You're a Strong Fit</div><div class="cl-d">4–6 sentences on why this role suits you.</div></div></div>
+          <div class="cl-item"><span class="cl-icon">🛠️</span><div><div class="cl-t">Relevant Experience</div><div class="cl-d">Skills or past work.<br><span class="cl-opt">Optional but encouraged</span></div></div></div>
+          <div class="cl-item"><span class="cl-icon">🔗</span><div><div class="cl-t">LinkedIn or Portfolio</div><div class="cl-d">Any links that show your work.<br><span class="cl-opt">Optional</span></div></div></div>
+          <div class="cl-item"><span class="cl-icon">💛</span><div><div class="cl-t">Your Tamil Connection</div><div class="cl-d">What this community means to you.<br><span class="cl-opt">Optional but meaningful</span></div></div></div>
+        </div>
+        <div class="ap-note"><span>🌿</span><span>We review applications <strong>carefully</strong> and reach out to candidates who are the best fit for current roles. We appreciate every person who takes the time to write in.</span></div>
+      </div>
+
+      <div class="dp hidden" id="dp">
+        <div class="mob-back" onclick="closeDetail()">← Back to roles</div>
+        <div class="dp-inner" id="dpInner"></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+const DEPTS=[
+  {id:'events',name:'Events & Culture',emoji:'🪔',color:'#E8363D',roles:[
+    {id:'e1',type:'lead',title:'Cultural Events Organizer',tagline:'"You bring Tamil culture to life in New York City."',time:'4–6 hrs/week',pri:'Priority Lead',
+     why:"Every NYTDC event is a gathering place for our community — a step toward building a permanent home on Staten Island. From Pongal celebrations to women's health talks, you make it real.",
+     do:['Dream up and execute Tamil New Year, Deepavali, Pongal, and more','Organize virtual talk series and coordinate guest speakers','Plan hands-on workshops for members of all ages','Coordinate health screenings and wellness events','Work with outreach to keep events packed with familiar and new faces'],
+     for:"Someone who's hosted a dinner party — or always ends up being the person who makes things happen. Connections to Tamil artists or community leaders are a big plus.",
+     gain:"A visible, high-impact leadership role and direct contribution to NYTDC's community center mission."},
+    {id:'e2',type:'volunteer',title:'Events & Programming Volunteer',tagline:'"You\'re the energy behind every NYTDC moment."',time:'4 hrs/week',pri:'Secondary Role',
+     why:"Workshops, health talks, cultural celebrations — none of it happens without people willing to show up. You're the person who makes the magic happen behind the scenes.",
+     do:['Help plan and pitch ideas for community gatherings','Handle event logistics — venues, RSVPs, scheduling','Day-of setup and coordination','Source speakers and professionals for events','Document events through photos and recap posts'],
+     for:"Anyone who loves being part of something meaningful. No prior experience needed — just enthusiasm and follow-through.",
+     gain:"Portfolio contributions, testimonials, and the satisfaction of watching events come to life."}
+  ]},
+  {id:'outreach',name:'Growth & Outreach',emoji:'📣',color:'#EA580C',roles:[
+    {id:'o1',type:'lead',title:'Community Growth Lead',tagline:'"You\'re the reason more Tamil New Yorkers find their community."',time:'5 hrs/week',pri:'Priority Lead',
+     why:"A Tamil community center on Staten Island needs a strong community behind it. You grow that community through smart outreach, compelling storytelling, and showing up where people are.",
+     do:['Build campaigns to recruit paying NYTDC members across NYC','Use social media, email, and word of mouth to reach Tamil New Yorkers','Track growth metrics and share updates with the team','Represent NYTDC at temples, cultural events, and local gatherings'],
+     for:"An organized person with a marketing or organizing mindset who loves connecting people and knows how to get someone to take action.",
+     gain:"Mission-driven growth strategy experience, leadership visibility across the full org, and measurable community impact."},
+    {id:'o2',type:'volunteer',title:'Community Outreach Volunteer',tagline:'"You\'re NYTDC\'s face in the community."',time:'3 hrs/week',pri:'Secondary Role',
+     why:"The Tamil community on Staten Island is tight-knit, and the best way to reach people is through people they trust. Every conversation you have could bring someone home to NYTDC.",
+     do:['Reach out to families, friends, and community members about NYTDC','Show up at temples, events, and local gatherings','Share NYTDC\'s story on your personal social media','Follow up with interested individuals and help them sign up'],
+     for:"Someone already well-connected in the Tamil community. Tamil language fluency is a huge plus.",
+     gain:"Stronger organizing skills, a broader network, and the pride of knowing you helped build something lasting."}
+  ]},
+  {id:'donor',name:'Donor & Partnerships',emoji:'💜',color:'#7C3AED',roles:[
+    {id:'d1',type:'lead',title:'Donor Development Lead',tagline:'"You\'re the reason our community center gets built."',time:'5–6 hrs/week',pri:'Priority Lead',
+     why:"NYTDC's Tamil community center won't happen without donors who believe in our mission. You find them, cultivate them, and give them a reason to invest in Tamil New York.",
+     do:['Identify and build relationships with individual donors','Research and apply for grants from foundations and cultural orgs','Create impact reports, pitch decks, and campaign pages','Maintain a donor tracker with clear records','Share fundraising progress openly with the whole team'],
+     for:"Someone with fundraising, sales, or relationship management experience. Persuasive, genuine, and excited about the cause.",
+     gain:"Nonprofit fundraising experience, a strong professional network, and measurable mission impact."},
+    {id:'d2',type:'volunteer',title:'Local Partnerships Volunteer',tagline:'"You connect NYTDC to Staten Island\'s business community."',time:'3 hrs/week',pri:'Secondary Role',
+     why:"Partnerships with local businesses bring us resources, visibility, and support we can't build alone. Every partnership is a brick in our community center foundation.",
+     do:['Research and identify local businesses and sponsors to approach','Reach out and represent NYTDC professionally','Help develop simple sponsorship proposals','Keep a tracker of all partnership conversations'],
+     for:"Someone comfortable with outreach and follow-up. Business interest or experience is a plus.",
+     gain:"Resume-worthy nonprofit development experience and a growing network across Staten Island."}
+  ]},
+  {id:'civic',name:'Civic & Culture',emoji:'🏛️',color:'#0369A1',roles:[
+    {id:'c1',type:'lead',title:'City Permits & Civic Advocacy Lead',tagline:'"You\'re the one who figures out how to make it happen."',time:'5 hrs/week',pri:'Priority Lead',
+     why:"Getting a Tamil community center built means understanding NYC's permitting, zoning, and political systems. You build the roadmap from dream to groundbreaking.",
+     do:['Research permit requirements and approval processes','Identify and engage NYC\'s elected officials and city agencies','Advocate for Tamil representation in civic spaces','Build a step-by-step plan toward establishing our center','Connect with immigrant orgs who\'ve navigated this before'],
+     for:"Someone studying or working in policy, urban planning, or government. Patient, detail-oriented, motivated by the long game.",
+     gain:"Deep experience in nonprofit real estate and civic advocacy, and NYTDC's most direct path to a lasting legacy."},
+    {id:'c2',type:'lead',title:'Tamil Culture Advocate & Educator',tagline:'"You carry Tamil culture forward — and make sure the next generation does too."',time:'4 hrs/week',pri:'Priority Lead',
+     why:"Tamil civilization is 2,000 years old. In NYC, it's up to us to keep it alive. You represent our community publicly, educate youth about their heritage, and make Tamil pride contagious.",
+     do:['Represent NYTDC in NYC civic spaces (Tamil fluency required)','Design workshops on Tamil history, traditions, and identity','Build relationships with Tamil organizations across the diaspora','Represent NYTDC at panels, forums, and public events'],
+     for:"Someone who lives the language and wants to share it. Public speaking or teaching experience is a bonus.",
+     gain:"A visible, respected role in the diaspora community and the privilege of carrying Tamil culture forward."},
+    {id:'c3',type:'volunteer',title:'Youth Cultural Education Volunteer',tagline:'"You help Tamil youth know where they come from."',time:'3 hrs/week',pri:'Secondary Role',
+     why:"For second-gen Tamil youth in NYC, cultural identity can feel distant. You close that gap through workshops, conversations, and showing up as a living example of Tamil pride.",
+     do:['Help organize workshops on Tamil history, art, and traditions','Mentor younger members and model what Tamil pride looks like','Assist with school outreach to connect Tamil students to NYTDC','Collaborate with the events team on cultural programming'],
+     for:"A young person who cares about their heritage and wants to share it. No experience needed.",
+     gain:"Facilitation skills, meaningful visibility, and a deeper connection to your own heritage."}
+  ]},
+  {id:'sports',name:'Sports & Recreation',emoji:'🏏',color:'#15803D',roles:[
+    {id:'s1',type:'lead',title:'Sports Events Lead',tagline:'"You build community through sport."',time:'3 hrs/week',pri:'Priority Lead',
+     why:"Cricket on a Saturday morning. A badminton tournament that ends with everyone sharing food. Sports are one of the fastest ways to bring Tamil people together — and you make those moments happen.",
+     do:['Plan and run cricket, volleyball, and fitness events','Book NYC parks and recreation facilities (many free for nonprofits)','Coordinate participants, teams, and day-of logistics'],
+     for:"Someone athletic, organized, and connected to the Tamil community.",
+     gain:"Meaningful event leadership experience, a broad network, and a high-energy visible role in NYTDC."},
+    {id:'s2',type:'volunteer',title:'Sports Events Volunteer',tagline:'"Show up, have fun, help out."',time:'4 hrs/event',pri:'Secondary Role',
+     why:"Behind every great sports day is someone making sure it all runs smoothly. That's you.",
+     do:['Help with event setup, scorekeeping, and participant coordination','Capture photos and short videos for NYTDC\'s social media'],
+     for:"Anyone who loves sports and wants to contribute. Drop in when you can.",
+     gain:"An active volunteer role and lasting connections within the Tamil community."}
+  ]},
+  {id:'youth',name:'Youth & Mentorship',emoji:'🎓',color:'#B45309',roles:[
+    {id:'y1',type:'lead',title:'Youth Programs Lead',tagline:'"You invest in Tamil youth — and they carry it forward."',time:'5 hrs/week',pri:'Priority Lead',
+     why:"Tamil youth in NYC are navigating two worlds at once. You create the programs that help them succeed academically, professionally, and culturally.",
+     do:['Coordinate networking, mentorship, and college readiness programs','Organize workshops on leadership, career skills, and Tamil identity','Connect with schools and orgs to reach youth who need support'],
+     for:"Someone passionate about youth development. Education or social work background is a plus.",
+     gain:"Leadership experience in a central, highly visible NYTDC role that shapes the next generation."},
+    {id:'y2',type:'volunteer',title:'Career & Mentor Volunteer',tagline:'"Be the person you needed when you were younger."',time:'2 hrs/week',pri:'Secondary Role',
+     why:"For many Tamil youth in NYC, having a mentor who looks like them and shares their background changes everything.",
+     do:['Tutor students in core subjects or college and SAT prep','Help organize or plan networking events for Tamil youth','Serve as a trusted older figure for younger community members'],
+     for:"Anyone willing to give their time. No formal teaching experience needed.",
+     gain:"A meaningful ongoing relationship with the next generation and deep personal fulfillment."}
+  ]},
+  {id:'service',name:'Community Service',emoji:'🤲',color:'#BE185D',roles:[
+    {id:'sv1',type:'lead',title:'Community Service Lead',tagline:'"You show up for Tamil community members who need it most."',time:'5 hrs/week',pri:'Priority Lead',
+     why:"Elders who don't speak English. Newcomers navigating NYC for the first time. Families facing food insecurity. You organize the programs that meet people where they are.",
+     do:['Plan and run food drives, health fairs, and service events','Build connections with local social service partners','Coordinate support for vulnerable members of our community'],
+     for:"Someone passionate and service-oriented. Tamil language ability is a huge asset.",
+     gain:"Nonprofit event and case management experience, and deep roots in the Tamil community."},
+    {id:'sv2',type:'volunteer',title:'Service Events Volunteer',tagline:'"Show up and make a real difference."',time:'2–4 hrs/event',pri:'Secondary Role',
+     why:"Service events only work when good people show up. You're one of those people.",
+     do:['Help set up food drives, health screenings, and community events','Assist Tamil-speaking members in accessing support and resources'],
+     for:"Anyone who wants to serve. Warm, reliable, and willing.",
+     gain:"Direct community impact and outreach experience. A trusted role within NYTDC."}
+  ]},
+  {id:'digital',name:'Digital Community',emoji:'💻',color:'#4338CA',roles:[
+    {id:'dg1',type:'volunteer',title:'Discord Community Moderator',tagline:'"You make our digital home feel like home."',time:'2 hrs/day',pri:'Secondary Role',
+     why:"Our Discord server is where Tamil community members connect between events, ask questions, and feel like they belong. You keep that space warm, safe, and active.",
+     do:['Welcome new members and help them find their place on the server','Monitor channels and uphold community guidelines with a light hand','Post announcements, conversation starters, and updates','Coordinate with other committees to keep members informed'],
+     for:"Someone with good judgment and a consistent online presence. No prior mod experience needed.",
+     gain:"A trusted, cross-team role with early insight into everything NYTDC is building."}
+  ]}
+];
+
+const ALL=DEPTS.flatMap(d=>d.roles.map(r=>({...r,dept:d})));
+let activeType='all', activeId=null, applyOpen=false;
+
+let activeDept='all';
+
+function buildDeptChips(){
+  const wrap=document.getElementById('deptChips');
+  // "All departments" chip
+  const all=document.createElement('button');
+  all.className='chip dept-chip active';
+  all.textContent='All departments';
+  all.onclick=()=>setDept(all,'all');
+  wrap.appendChild(all);
+  // one chip per dept
+  DEPTS.forEach(d=>{
+    const btn=document.createElement('button');
+    btn.className='chip dept-chip';
+    btn.style.setProperty('--dc',d.color);
+    btn.innerHTML=`${d.emoji} ${d.name}`;
+    btn.onclick=()=>setDept(btn,d.id);
+    wrap.appendChild(btn);
+  });
+}
+
+function setDept(btn,id){
+  activeDept=id;
+  document.querySelectorAll('#deptChips .chip').forEach(c=>c.classList.remove('active'));
+  btn.classList.add('active');
+  buildList();
+}
+
+function buildList(){
+  const rl=document.getElementById('rl');
+  rl.querySelectorAll('.dg').forEach(el=>el.remove());
+  const q=document.getElementById('searchInput').value.toLowerCase();
+  let tot=0;
+  DEPTS.forEach(d=>{
+    if(activeDept!=='all'&&activeDept!==d.id)return;
+    const vis=d.roles.filter(r=>{
+      if(activeType==='lead'&&r.type!=='lead')return false;
+      if(activeType==='volunteer'&&r.type!=='volunteer')return false;
+      if(q&&!r.title.toLowerCase().includes(q)&&!d.name.toLowerCase().includes(q))return false;
+      return true;
+    });
+    if(!vis.length)return;
+    tot+=vis.length;
+    const g=document.createElement('div');
+    g.className='dg'; g.id='dg-'+d.id;
+    g.style.cssText=`--dc:${d.color}`;
+    g.innerHTML=`<div class="dgh"><span class="dg-dot"></span><span class="dg-name">${d.emoji} ${d.name}</span><span class="dg-cnt">${vis.length} role${vis.length>1?'s':''}</span></div>`
+      +vis.map(r=>`<div class="rr${activeId===r.id?' active':''}" id="rr-${r.id}" onclick="openDetail('${r.id}')" style="--dc:${d.color}">
+        <div class="ri">${d.emoji}</div>
+        <div style="flex:1;min-width:0">
+          <div class="rt">${r.title}</div>
+          <div class="rm">
+            <span class="rb ${r.type==='lead'?'rb-l':'rb-v'}">${r.type==='lead'?'★ Lead':'◆ Volunteer'}</span>
+            <span class="rmi">⏰ ${r.time}</span>
+          </div>
+        </div>
+        <span class="ra">›</span>
+      </div>`).join('');
+    rl.insertBefore(g,rl.querySelector('.rl-pad'));
+  });
+  document.getElementById('empty').classList.toggle('on',tot===0);
+  document.getElementById('rc').textContent=`${tot} role${tot!==1?'s':''}`;
+}
+
+function openDetail(id){
+  const r=ALL.find(x=>x.id===id); if(!r)return;
+  applyOpen=false;
+  document.getElementById('apPage').classList.remove('on');
+  document.getElementById('rl').style.display='';
+  activeId=id; buildList();
+  const d=r.dept, dp=document.getElementById('dp');
+  dp.classList.remove('hidden'); dp.classList.add('open');
+  const subj=`Volunteer Application – ${r.title} – [First Name] [Last Name]`;
+  document.getElementById('dpInner').innerHTML=`
+    <div class="dp-hdr">
+      <div class="dp-back" onclick="closeDetail()">← All roles</div>
+      <div class="dp-badge" style="--dc:${d.color}">${d.emoji} ${d.name}</div>
+      <div class="dp-title">${r.title}</div>
+      <div class="dp-tag">${r.tagline}</div>
+      <div class="dp-stats">
+        <div class="dp-stat"><div class="dp-sk">⏰ Time/Week</div><div class="dp-sv">${r.time}</div></div>
+        <div class="dp-stat"><div class="dp-sk">📌 Type</div><div class="dp-sv">${r.pri}</div></div>
+      </div>
+    </div>
+    <div class="dp-body" style="--dc:${d.color}">
+      <div><div class="dp-st">Why This Role Matters</div><p class="dp-p">${r.why}</p></div>
+      <div><div class="dp-st">What You'll Do</div><ul class="dp-ul">${r.do.map(i=>`<li>${i}</li>`).join('')}</ul></div>
+      <div><div class="dp-st">Perfect For</div><p class="dp-p">${r.for}</p></div>
+      <div><div class="dp-st">What You'll Gain</div><p class="dp-p">${r.gain}</p></div>
+    </div>
+    <div class="dp-cta">
+      <div class="dp-cta-lbl">Ready to apply?</div>
+      <span class="dp-email">tamildevelopmentcouncil@gmail.com</span>
+      <div class="dp-subj">Subject: <code>${subj}</code></div>
+      <a class="dp-btn" href="mailto:tamildevelopmentcouncil@gmail.com?subject=${encodeURIComponent(subj)}">Email Us to Apply →</a>
+    </div>`;
+  document.getElementById('dpInner').scrollTop=0;
+}
+
+function closeDetail(){
+  document.getElementById('dp').classList.add('hidden');
+  document.getElementById('dp').classList.remove('open');
+  activeId=null; buildList();
+}
+
+function showApply(){
+  applyOpen=true; closeDetail();
+  document.getElementById('apPage').classList.add('on');
+  document.getElementById('rl').style.display='none';
+}
+
+function setType(btn,type){
+  activeType=type;
+  document.querySelectorAll('#typeChips .chip').forEach(c=>c.classList.remove('active'));
+  btn.classList.add('active');
+  buildList();
+}
+
+function filterRoles(){
+  if(applyOpen){applyOpen=false;document.getElementById('apPage').classList.remove('on');document.getElementById('rl').style.display='';}
+  buildList();
+}
+
+function copyEmail(){
+  navigator.clipboard.writeText('tamildevelopmentcouncil@gmail.com').then(()=>{
+    const b=document.getElementById('copyBtn'); if(!b)return;
+    b.classList.add('copied'); b.textContent='✅ Copied!';
+    setTimeout(()=>{b.classList.remove('copied');b.textContent='📋 Copy address';},2500);
+  });
+}
+
+buildDeptChips(); buildList();
+</script>
+</body>
+</html>
