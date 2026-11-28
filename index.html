@@ -5,271 +5,328 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>New York Tamil Development Council | NYTDC</title>
     <meta name="description" content="NYTDC is a nonprofit organization dedicated to building a Tamil community center and uniting Tamil people in Staten Island and New York.">
+    <meta name="theme-color" content="#8d0e17">
+    <link rel="icon" href="logo.png">
     <link rel="stylesheet" href="styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-    <!-- Header / Navigation -->
-    <header class="header" id="header">
-        <div class="container">
-            <nav class="nav">
-                <div class="nav-logo">
-                    <img src="logo.png" alt="NYTDC Logo" class="logo-image">
-                </div>
-                <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
-                    <span class="hamburger"></span>
-                    <span class="hamburger"></span>
-                    <span class="hamburger"></span>
-                </button>
-                <div class="nav-menu">
-                    <ul class="nav-links">
-                        <li><a href="#about" data-en="About" data-ta="பற்றி">About</a></li>
-                        <li><a href="#mission" data-en="Mission" data-ta="நோக்கம்">Mission</a></li>
-                        <li><a href="#events" data-en="Events" data-ta="நிகழ்வுகள்">Events</a></li>
-                        <li><a href="#get-involved" data-en="Get Involved" data-ta="பங்கேற்க">Get Involved</a></li>
-                        <li><a href="#resources" data-en="Resources" data-ta="வளங்கள்">Resources</a></li>
-                        <li><a href="#donate" data-en="Donate" data-ta="நன்கொடை">Donate</a></li>
-                    </ul>
-                    <div class="nav-actions">
-                        <a href="#membership" class="btn btn-primary" data-en="Become a Member" data-ta="உறுப்பினராகுங்கள்">Become a Member</a>
-                        <div class="lang-toggle" role="radiogroup" aria-label="Language selection">
-                            <button class="lang-btn active" data-lang="en" role="radio" aria-checked="true">English</button>
-                            <span class="lang-separator">|</span>
-                            <button class="lang-btn" data-lang="ta" role="radio" aria-checked="false">தமிழ்</button>
-                        </div>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <!-- Header -->
+    <header class="site-header" id="header">
+        <div class="container nav">
+            <a href="#hero" class="brand" aria-label="NYTDC home">
+                <img src="logo.png" alt="NYTDC logo" height="44">
+            </a>
+
+            <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">
+                <span></span><span></span><span></span>
+            </button>
+
+            <nav class="nav-menu" id="nav-menu" aria-label="Main navigation">
+                <ul class="nav-links">
+                    <li><a href="#about" data-en="About" data-ta="பற்றி">About</a></li>
+                    <li><a href="#events" data-en="Events" data-ta="நிகழ்வுகள்">Events</a></li>
+                    <li><a href="#get-involved" data-en="Volunteer" data-ta="தொண்டு">Volunteer</a></li>
+                    <li><a href="#donate" data-en="Donate" data-ta="நன்கொடை">Donate</a></li>
+                    <li><a href="#resources" data-en="Resources" data-ta="வளங்கள்">Resources</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <div class="lang-toggle" role="group" aria-label="Language">
+                        <button class="lang-btn active" data-lang="en" aria-pressed="true">English</button>
+                        <span class="lang-sep" aria-hidden="true">/</span>
+                        <button class="lang-btn" data-lang="ta" aria-pressed="false">தமிழ்</button>
                     </div>
+                    <a href="#membership" class="btn btn-primary btn-sm" data-en="Become a member" data-ta="உறுப்பினராகுங்கள்">Become a member</a>
                 </div>
             </nav>
         </div>
     </header>
 
-    <!-- Hero Section -->
+    <main id="main">
+
+    <!-- Hero -->
     <section class="hero" id="hero">
-        <div class="container">
-            <div class="hero-content">
-                <img src="hero-image.png" alt="Community center vision" class="hero-image">
-                <h1 class="hero-title" data-en="Building Community, Celebrating Heritage" data-ta="சமூகத்தை உருவாக்குதல், பாரம்பரியத்தை கொண்டாடுதல்">Building Community, Celebrating Heritage</h1>
-                <p class="hero-subtitle" data-en="The New York Tamil Development Council unites Tamil people across New York through service, education, cultural arts, and sports." data-ta="நியூயார்க் தமிழ் மேம்பாட்டு சபை சேவை, கல்வி, கலாச்சார கலைகள் மற்றும் விளையாட்டு மூலம் நியூயார்க் முழுவதும் தமிழ் மக்களை ஒன்றிணைக்கிறது.">The New York Tamil Development Council unites Tamil people across New York through service, education, cultural arts, and sports.</p>
+        <div class="container hero-grid">
+            <div class="hero-copy">
+                <span class="eyebrow" data-en="Staten Island, New York" data-ta="ஸ்டேட்டன் தீவு, நியூயார்க்">Staten Island, New York</span>
+                <h1 class="hero-title" data-en="Building community, celebrating heritage" data-ta="சமூகத்தை உருவாக்குதல், பாரம்பரியத்தை கொண்டாடுதல்">Building community, celebrating heritage</h1>
+                <p class="hero-sub" data-en="The New York Tamil Development Council unites Tamil people across New York through service, education, cultural arts, and sports." data-ta="நியூயார்க் தமிழ் மேம்பாட்டு சபை சேவை, கல்வி, கலாச்சார கலைகள் மற்றும் விளையாட்டு மூலம் நியூயார்க் முழுவதும் தமிழ் மக்களை ஒன்றிணைக்கிறது.">The New York Tamil Development Council unites Tamil people across New York through service, education, cultural arts, and sports.</p>
                 <div class="hero-ctas">
-                    <a href="#membership" class="btn btn-hero-primary" data-en="Become a Member" data-ta="உறுப்பினராகுங்கள்">Become a Member</a>
-                    <a href="#donate" class="btn btn-hero-secondary" data-en="Donate Now" data-ta="இப்போது நன்கொடை">Donate Now</a>
+                    <a href="#membership" class="btn btn-primary btn-arrow" data-en="Become a member" data-ta="உறுப்பினராகுங்கள்">Become a member</a>
+                    <a href="#donate" class="btn btn-ghost" data-en="Donate now" data-ta="இப்போது நன்கொடை">Donate now</a>
                 </div>
+            </div>
+            <div class="hero-media">
+                <img src="hero-image.png" alt="Artist's rendering of the planned Tamil community center">
+                <div class="float-chip chip-top" aria-hidden="true">
+                    <span class="chip-dot"></span>
+                    <span data-en="Community center in progress" data-ta="சமூக மையம் உருவாகிறது">Community center in progress</span>
+                </div>
+
             </div>
         </div>
     </section>
 
-    <!-- About Section -->
-    <section class="section section-about" id="about">
-        <div class="container">
-            <h2 class="section-title" data-en="About NYTDC" data-ta="NYTDC பற்றி">About NYTDC</h2>
-            <div class="about-content">
+    <!-- About & Mission -->
+    <section class="section" id="about">
+        <div class="container about-grid">
+            <div class="reveal">
+                <span class="eyebrow" data-en="About us" data-ta="எங்களைப் பற்றி">About us</span>
+                <h2 class="section-title" data-en="A home for Tamils on Staten Island" data-ta="ஸ்டேட்டன் தீவில் தமிழர்களுக்கான ஒரு இல்லம்">A home for Tamils on Staten Island</h2>
                 <p class="about-text" data-en="The New York Tamil Development Council (NYTDC) is a nonprofit, community-based organization dedicated to building a Tamil community center and uniting Tamil people in Staten Island and across New York through service, education, cultural arts, and sports." data-ta="நியூயார்க் தமிழ் மேம்பாட்டு சபை (NYTDC) ஒரு இலாப நோக்கமற்ற, சமூக அடிப்படையிலான அமைப்பாகும், இது ஒரு தமிழ் சமூக மையத்தை உருவாக்குவதற்கும், ஸ்டேட்டன் தீவு மற்றும் நியூயார்க் முழுவதும் உள்ள தமிழ் மக்களை சேவை, கல்வி, கலாச்சார கலைகள் மற்றும் விளையாட்டு மூலம் ஒன்றிணைப்பதற்கும் அர்பணிக்கப்பட்டுள்ளது.">The New York Tamil Development Council (NYTDC) is a nonprofit, community-based organization dedicated to building a Tamil community center and uniting Tamil people in Staten Island and across New York through service, education, cultural arts, and sports.</p>
             </div>
+            <ol class="mission-list">
+                <li class="mission-item reveal">
+                    <span class="mission-num">01</span>
+                    <div>
+                        <h3 class="mission-title" data-en="Unite the community" data-ta="சமூகத்தை ஒன்றிணைக்க">Unite the community</h3>
+                        <p class="mission-text" data-en="Unite all Tamils in Staten Island and surrounding areas" data-ta="ஸ்டேட்டன் தீவு மற்றும் சுற்றியுள்ள பகுதிகளில் உள்ள அனைத்து தமிழர்களையும் ஒன்றிணைக்க">Unite all Tamils in Staten Island and surrounding areas</p>
+                    </div>
+                </li>
+                <li class="mission-item reveal">
+                    <span class="mission-num">02</span>
+                    <div>
+                        <h3 class="mission-title" data-en="Cultural and sports events" data-ta="கலாச்சார மற்றும் விளையாட்டு நிகழ்வுகள்">Cultural and sports events</h3>
+                        <p class="mission-text" data-en="Develop cultural and sporting events" data-ta="கலாச்சார மற்றும் விளையாட்டு நிகழ்வுகளை உருவாக்க">Develop cultural and sporting events</p>
+                    </div>
+                </li>
+                <li class="mission-item reveal">
+                    <span class="mission-num">03</span>
+                    <div>
+                        <h3 class="mission-title" data-en="Heritage and education" data-ta="பாரம்பரியம் மற்றும் கல்வி">Heritage and education</h3>
+                        <p class="mission-text" data-en="Support Tamil heritage, language education, and classical performing arts" data-ta="தமிழ் பாரம்பரியம், மொழி கல்வி மற்றும் பாரம்பரிய கலைகளை ஆதரிக்க">Support Tamil heritage, language education, and classical performing arts</p>
+                    </div>
+                </li>
+                <li class="mission-item reveal">
+                    <span class="mission-num">04</span>
+                    <div>
+                        <h3 class="mission-title" data-en="Social service" data-ta="சமூக சேவை">Social service</h3>
+                        <p class="mission-text" data-en="Engage in charitable activities and social service initiatives" data-ta="தொண்டு நடவடிக்கைகள் மற்றும் சமூக சேவை முயற்சிகளில் ஈடுபட">Engage in charitable activities and social service initiatives</p>
+                    </div>
+                </li>
+            </ol>
         </div>
     </section>
 
-    <!-- Mission Section -->
-    <section class="section section-mission" id="mission">
+    <!-- Events -->
+    <section class="section section-alt" id="events">
         <div class="container">
-            <h2 class="section-title" data-en="Our Mission" data-ta="எங்கள் நோக்கம்">Our Mission</h2>
-            <div class="mission-grid">
-                <div class="mission-card">
-                    <div class="mission-icon">🤝</div>
-                    <h3 class="mission-card-title" data-en="Unite the Community" data-ta="சமூகத்தை ஒன்றிணைக்க">Unite the Community</h3>
-                    <p class="mission-card-text" data-en="Unite all Tamils in Staten Island and surrounding areas" data-ta="ஸ்டேட்டன் தீவு மற்றும் சுற்றியுள்ள பகுதிகளில் உள்ள அனைத்து தமிழர்களையும் ஒன்றிணைக்க">Unite all Tamils in Staten Island and surrounding areas</p>
-                </div>
-                <div class="mission-card">
-                    <div class="mission-icon">🎉</div>
-                    <h3 class="mission-card-title" data-en="Cultural & Sports Events" data-ta="கலாச்சார மற்றும் விளையாட்டு நிகழ்வுகள்">Cultural & Sports Events</h3>
-                    <p class="mission-card-text" data-en="Develop cultural and sporting events" data-ta="கலாச்சார மற்றும் விளையாட்டு நிகழ்வுகளை உருவாக்க">Develop cultural and sporting events</p>
-                </div>
-                <div class="mission-card">
-                    <div class="mission-icon">📚</div>
-                    <h3 class="mission-card-title" data-en="Heritage & Education" data-ta="பாரம்பரியம் & கல்வி">Heritage & Education</h3>
-                    <p class="mission-card-text" data-en="Support Tamil heritage, language education, and classical performing arts" data-ta="தமிழ் பாரம்பரியம், மொழி கல்வி மற்றும் பாரம்பரிய கலைகளை ஆதரிக்க">Support Tamil heritage, language education, and classical performing arts</p>
-                </div>
-                <div class="mission-card">
-                    <div class="mission-icon">❤️</div>
-                    <h3 class="mission-card-title" data-en="Social Service" data-ta="சமூக சேவை">Social Service</h3>
-                    <p class="mission-card-text" data-en="Engage in charitable activities and social service initiatives" data-ta="தொண்டு நடவடிக்கைகள் மற்றும் சமூக சேவை முயற்சிகளில் ஈடுபட">Engage in charitable activities and social service initiatives</p>
-                </div>
+            <div class="section-head center reveal">
+                <span class="eyebrow" data-en="What's happening" data-ta="என்ன நடக்கிறது">What's happening</span>
+                <h2 class="section-title" data-en="Events" data-ta="நிகழ்வுகள்">Events</h2>
+            </div>
+
+            <div class="events-tabs" role="tablist" aria-label="Filter events">
+                <button class="events-tab active" data-tab="upcoming" role="tab" aria-selected="true" data-en="Upcoming" data-ta="வரவிருக்கும்">Upcoming</button>
+                <button class="events-tab" data-tab="past" role="tab" aria-selected="false" data-en="Past" data-ta="கடந்த">Past</button>
+            </div>
+
+            <div class="ev-grid" id="events-list"></div>
+            <p class="ev-empty" id="events-empty" hidden data-en="No events here yet. Check back soon!" data-ta="இன்னும் நிகழ்வுகள் இல்லை. விரைவில் பாருங்கள்!">No events here yet. Check back soon!</p>
+
+        </div>
+    </section>
+
+    <!-- News -->
+    <section class="section section-alt" id="news">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="eyebrow" data-en="Latest from X" data-ta="X இல் சமீபத்திய செய்திகள்">Latest from X</span>
+                <h2 class="section-title" data-en="News and updates" data-ta="செய்திகளும் புதுப்பிப்புகளும்">News and updates</h2>
+            </div>
+            <div class="news-links">
+                <a href="https://x.com/nytdcofficial" class="news-card reveal" target="_blank" rel="noopener noreferrer">
+                    <span class="news-platform">X</span>
+                    <h3 data-en="@nytdcofficial on X" data-ta="X இல் @nytdcofficial">@nytdcofficial on X</h3>
+                    <p data-en="Event announcements and community news." data-ta="நிகழ்வு அறிவிப்புகளும் சமூகச் செய்திகளும்.">Event announcements and community news.</p>
+                    <span class="news-link" data-en="See latest posts" data-ta="சமீபத்திய பதிவுகளைப் பார்க்கவும்">See latest posts</span>
+                </a>
+                <a href="https://www.instagram.com/nytdcofficial" class="news-card reveal" target="_blank" rel="noopener noreferrer">
+                    <span class="news-platform">Instagram</span>
+                    <h3 data-en="@nytdcofficial on Instagram" data-ta="Instagram இல் @nytdcofficial">@nytdcofficial on Instagram</h3>
+                    <p data-en="Photos and videos from our events and programs." data-ta="எங்கள் நிகழ்வுகள் மற்றும் திட்டங்களின் புகைப்படங்கள் மற்றும் காணொளிகள்.">Photos and videos from our events and programs.</p>
+                    <span class="news-link" data-en="See latest posts" data-ta="சமீபத்திய பதிவுகளைப் பார்க்கவும்">See latest posts</span>
+                </a>
             </div>
         </div>
     </section>
 
-    <!-- Donate Section -->
-    <section class="section section-donate" id="donate">
+    <!-- Volunteer -->
+    <section class="section" id="get-involved">
         <div class="container">
-            <h2 class="section-title" data-en="Donate" data-ta="நன்கொடை">Donate</h2>
-            <div class="donate-content">
-                <div class="donate-qr">
-                    <div class="qr-placeholder">
-                        <img src="qr.jpeg" alt="QR code to donate" width="200">
-                    </div>
+            <div class="section-head reveal">
+                <span class="eyebrow" data-en="Get involved" data-ta="பங்கேற்க">Get involved</span>
+                <h2 class="section-title" data-en="Volunteer with us" data-ta="எங்களுடன் தொண்டு செய்யுங்கள்">Volunteer with us</h2>
+                <p class="section-lead" data-en="We're always looking for passionate individuals to help us build a stronger Tamil community. Whether you can help with events, education programs, or community outreach, there's a place for you at NYTDC." data-ta="வலுவான தமிழ் சமூகத்தை உருவாக்க எங்களுக்கு உதவ ஆர்வமுள்ள நபர்களை நாங்கள் எப்போதும் தேடுகிறோம். நிகழ்வுகள், கல்வி திட்டங்கள் அல்லது சமூக விரிவாக்கத்தில் உங்களால் உதவ முடிந்தால், NYTDC இல் உங்களுக்கு ஒரு இடம் உள்ளது.">We're always looking for passionate individuals to help us build a stronger Tamil community. Whether you can help with events, education programs, or community outreach, there's a place for you at NYTDC.</p>
+            </div>
+            <div class="vol-grid">
+                <article class="vol-card reveal">
+                    <h3 data-en="Event planning" data-ta="நிகழ்வு திட்டமிடல்">Event planning</h3>
+                    <p data-en="Help organize cultural festivals, health fairs, and community gatherings" data-ta="கலாச்சார திருவிழாக்கள், சுகாதார கண்காட்சிகள் மற்றும் சமூக கூட்டங்களை ஏற்பாடு செய்ய உதவுங்கள்">Help organize cultural festivals, health fairs, and community gatherings</p>
+                </article>
+                <article class="vol-card reveal">
+                    <h3 data-en="Education and arts" data-ta="கல்வி மற்றும் கலைகள்">Education and arts</h3>
+                    <p data-en="Support Tamil language classes and classical performing arts programs" data-ta="தமிழ் மொழி வகுப்புகள் மற்றும் பாரம்பரிய கலை திட்டங்களை ஆதரிக்கவும்">Support Tamil language classes and classical performing arts programs</p>
+                </article>
+                <article class="vol-card reveal">
+                    <h3 data-en="Community outreach" data-ta="சமூக விரிவாக்கம்">Community outreach</h3>
+                    <p data-en="Connect with Tamil families and help grow our network across New York" data-ta="தமிழ் குடும்பங்களுடன் இணைந்து நியூயார்க் முழுவதும் எங்கள் வலையமைப்பை வளர உதவுங்கள்">Connect with Tamil families and help grow our network across New York</p>
+                </article>
+            </div>
+            <div class="vol-actions reveal">
+                <a href="https://docs.google.com/forms/d/1HRLhydGGj_WWrBPImJDC9gsDjFWU0cbE5LxVUhdUXqc" class="btn btn-primary btn-arrow" target="_blank" rel="noopener noreferrer" data-en="Sign up to volunteer" data-ta="தொண்டு செய்ய பதிவு செய்யவும்">Sign up to volunteer</a>
+                <a href="mailto:tamildevelopmentcouncil@gmail.com" class="btn btn-ghost btn-arrow" data-en="Become a sponsor" data-ta="நிதி அனுசரணையாளராகுங்கள்">Become a sponsor</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Donate -->
+    <section class="section section-alt" id="donate">
+        <div class="container">
+            <div class="section-head center reveal">
+                <span class="eyebrow" data-en="Support us" data-ta="ஆதரவளியுங்கள்">Support us</span>
+                <h2 class="section-title" data-en="Donate" data-ta="நன்கொடை">Donate</h2>
+            </div>
+            <div class="donate-wrap">
+                <div class="donate-qr reveal">
+                    <img src="qr.jpeg" alt="QR code to donate via Zelle" width="200" height="200">
                     <p class="qr-label" data-en="Scan to donate via Zelle" data-ta="Zelle மூலம் நன்கொடை அளிக்க ஸ்கேன் செய்யவும்">Scan to donate via Zelle</p>
                 </div>
-                <div class="donate-info">
-                    <h3 class="donate-info-title" data-en="How Your Support Helps Us:" data-ta="உங்கள் ஆதரவு எங்களுக்கு எப்படி உதவுகிறது:">How Your Support Helps Us:</h3>
+                <div class="donate-info reveal">
+                    <h3 data-en="How your support helps us" data-ta="உங்கள் ஆதரவு எங்களுக்கு எப்படி உதவுகிறது">How your support helps us</h3>
                     <ul class="donate-list">
                         <li data-en="Organize health fairs, food drives, and youth programs" data-ta="சுகாதார கண்காட்சிகள், உணவு வழங்கல் மற்றும் இளைஞர் திட்டங்களை ஏற்பாடு செய்ய">Organize health fairs, food drives, and youth programs</li>
                         <li data-en="Support Tamil cultural arts and education" data-ta="தமிழ் கலாச்சார கலைகள் மற்றும் கல்வியை ஆதரிக்க">Support Tamil cultural arts and education</li>
                         <li data-en="Develop cultural, professional, and sporting events" data-ta="கலாச்சார, தொழில்முறை மற்றும் விளையாட்டு நிகழ்வுகளை உருவாக்க">Develop cultural, professional, and sporting events</li>
                         <li data-en="Build toward our future Tamil Community Center in Staten Island" data-ta="ஸ்டேட்டன் தீவில் எங்கள் எதிர்கால தமிழ் சமூக மையத்தை உருவாக்க">Build toward our future Tamil Community Center in Staten Island</li>
                     </ul>
-                    <a href="https://enroll.zellepay.com/" class="btn btn-primary" data-en="Donate Now" data-ta="இப்போது நன்கொடை">Donate Now</a>
+                    <a href="https://enroll.zellepay.com/" class="btn btn-light btn-arrow" target="_blank" rel="noopener noreferrer" data-en="Donate now" data-ta="இப்போது நன்கொடை">Donate now</a>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Membership Section -->
-    <section class="section section-membership" id="membership">
+    <!-- Membership -->
+    <section class="section" id="membership">
         <div class="container">
-            <h2 class="section-title" data-en="Membership" data-ta="உறுப்பினர்">Membership</h2>
-            <div class="membership-content">
-                <p class="membership-text" data-en="NYTDC is sustained through membership dues, community donations, and fundraising events. Join us today to support our mission and connect with the Tamil community." data-ta="NYTDC உறுப்பினர் கட்டணம், சமூக நன்கொடைகள் மற்றும் நிதி திரட்டும் நிகழ்வுகள் மூலம் நிலைத்திருக்கிறது. எங்கள் நோக்கத்தை ஆதரிக்கவும் தமிழ் சமூகத்துடன் இணைக்கவும் இன்றே எங்களுடன் சேருங்கள்.">NYTDC is sustained through membership dues, community donations, and fundraising events. Join us today to support our mission and connect with the Tamil community.</p>
+            <div class="member-wrap reveal">
+                <div>
+                    <span class="eyebrow" data-en="Membership" data-ta="உறுப்பினர்">Membership</span>
+                    <h2 class="section-title" data-en="Join the community" data-ta="சமூகத்தில் இணையுங்கள்">Join the community</h2>
+                    <p class="section-lead" data-en="NYTDC is sustained through membership dues, community donations, and fundraising events. Join us today to support our mission and connect with the Tamil community." data-ta="NYTDC உறுப்பினர் கட்டணம், சமூக நன்கொடைகள் மற்றும் நிதி திரட்டும் நிகழ்வுகள் மூலம் நிலைத்திருக்கிறது. எங்கள் நோக்கத்தை ஆதரிக்கவும் தமிழ் சமூகத்துடன் இணைக்கவும் இன்றே எங்களுடன் சேருங்கள்.">NYTDC is sustained through membership dues, community donations, and fundraising events. Join us today to support our mission and connect with the Tamil community.</p>
+                    <a href="https://docs.google.com/forms/d/120w-gS8r3OeXrGlC83yjOhy7TuLmz72ISQFoa1S-Lqs/viewform" class="btn btn-ghost btn-sm btn-arrow" target="_blank" rel="noopener noreferrer" data-en="Open form in a new tab" data-ta="படிவத்தை புதிய தாவலில் திறக்கவும்">Open form in a new tab</a>
+                </div>
                 <div class="membership-form">
-                    <iframe src="https://docs.google.com/forms/d/120w-gS8r3OeXrGlC83yjOhy7TuLmz72ISQFoa1S-Lqs/viewform?embedded=true" width="100%" height="800" frameborder="0" marginheight="0" marginwidth="0" title="NYTDC Membership Form" aria-label="NYTDC Membership Application Form">
-                        <span data-en="Loading membership form..." data-ta="உறுப்பினர் படிவம் ஏற்றப்படுகிறது...">Loading membership form...</span>
+                    <iframe src="https://docs.google.com/forms/d/120w-gS8r3OeXrGlC83yjOhy7TuLmz72ISQFoa1S-Lqs/viewform?embedded=true" width="100%" height="760" frameborder="0" marginheight="0" marginwidth="0" title="NYTDC membership application form" loading="lazy">
+                        Loading membership form...
                     </iframe>
-                    <p class="form-note" data-en="Please complete the form above to become a member. If the form doesn't load, please contact us directly." data-ta="உறுப்பினராக படிவத்தை நிரப்பவும். படிவம் ஏற்றப்படவில்லை என்றால், நேரடியாக எங்களை தொடர்பு கொள்ளவும்.">Please complete the form above to become a member. If the form doesn't load, please contact us directly.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Events Section -->
-    <section class="section section-events" id="events">
+    <!-- Resources -->
+    <section class="section section-alt" id="resources">
         <div class="container">
-            <h2 class="section-title" data-en="Our First Public Forum" data-ta="எங்கள் முதல் பொது கூட்டம்">Our First Public Forum</h2>
-            <div class="events-grid">
-                <div class="event-card">
-                    <div class="event-date">
-                        <span class="event-day">31</span>
-                        <span class="event-month" data-en="January" data-ta="ஜனவரி">Jan</span>
-                        <span class="event-year">2026</span>
-                    </div>
-                    <div class="event-content">
-                        <h3 class="event-title" data-en="NYTDC Community Forum" data-ta="NYTDC சமூக மன்றம்">NYTDC Community Forum</h3>
-                        <p class="event-description" data-en="Join us for our first public forum where we'll discuss our vision for the Tamil Community Center, upcoming events, and how you can get involved. All are welcome!" data-ta="தமிழ் சமூக மையத்திற்கான எங்கள் தொலைநோக்கு, வரவிருக்கும் நிகழ்வுகள் மற்றும் நீங்கள் எவ்வாறு பங்கேற்கலாம் என்பதை விவாதிக்க எங்கள் முதல் பொது கூட்டத்திற்கு வாருங்கள். அனைவரும் வரவேற்கப்படுகிறார்கள்!">Join us for our first public forum where we'll discuss our vision for the Tamil Community Center, upcoming events, and how you can get involved. All are welcome!</p>
-                        <div class="event-meta">
-                            <span class="event-location">📍 Trinity Lutheran Church, Staten Island, NY</span>
-                            <span class="event-time">⏰ 2:30 PM - 5:30 PM</span>
-                        </div>
-                    </div>
-                </div>
+            <div class="section-head center reveal">
+                <span class="eyebrow" data-en="Documents" data-ta="ஆவணங்கள்">Documents</span>
+                <h2 class="section-title" data-en="Resources" data-ta="வளங்கள்">Resources</h2>
+            </div>
+            <div class="res-grid">
+                <a href="Constitution.pdf" class="res-card reveal" download>
+                    <span class="res-type">PDF</span>
+                    <h3 data-en="NYTDC Constitution" data-ta="NYTDC அரசியலமைப்பு">NYTDC Constitution</h3>
+                    <p data-en="Our founding document outlining the organization's structure and principles" data-ta="அமைப்பின் அமைப்பு மற்றும் கொள்கைகளை விவரிக்கும் எங்கள் அடிப்படை ஆவணம்">Our founding document outlining the organization's structure and principles</p>
+                    <span class="res-link" data-en="Download" data-ta="பதிவிறக்கம்">Download</span>
+                </a>
+                <a href="BYLAWS.pdf" class="res-card reveal" download>
+                    <span class="res-type">PDF</span>
+                    <h3 data-en="Official bylaws" data-ta="அதிகாரப்பூர்வ விதிகள்">Official bylaws</h3>
+                    <p data-en="Detailed governance rules and operational procedures" data-ta="விரிவான ஆட்சி விதிகள் மற்றும் செயல்பாட்டு நடைமுறைகள்">Detailed governance rules and operational procedures</p>
+                    <span class="res-link" data-en="Download" data-ta="பதிவிறக்கம்">Download</span>
+                </a>
+                <a href="brochure.pdf" class="res-card reveal" download>
+                    <span class="res-type">PDF</span>
+                    <h3 data-en="NYTDC brochure" data-ta="NYTDC விளம்பரப் பிரசுரம்">NYTDC brochure</h3>
+                    <p data-en="Learn more about our programs, events, and how to get involved" data-ta="எங்கள் திட்டங்கள், நிகழ்வுகள் மற்றும் எவ்வாறு பங்கேற்பது என்பதை மேலும் அறியவும்">Learn more about our programs, events, and how to get involved</p>
+                    <span class="res-link" data-en="Download" data-ta="பதிவிறக்கம்">Download</span>
+                </a>
             </div>
         </div>
     </section>
 
-    <!-- Get Involved / Volunteer Section -->
-    <section class="section section-volunteer" id="get-involved">
-        <div class="container">
-            <h2 class="section-title" data-en="Volunteer With Us" data-ta="எங்களுடன் தொண்டு செய்யுங்கள்">Volunteer With Us</h2>
-            <div class="volunteer-content">
-                <p class="volunteer-text" data-en="We're always looking for passionate individuals to help us build a stronger Tamil community. Whether you can help with events, education programs, or community outreach, there's a place for you at NYTDC." data-ta="வலுவான தமிழ் சமூகத்தை உருவாக்க எங்களுக்கு உதவ ஆர்வமுள்ள நபர்களை நாங்கள் எப்போதும் தேடுகிறோம். நிகழ்வுகள், கல்வி திட்டங்கள் அல்லது சமூக விரிவாக்கத்தில் உங்களால் உதவ முடிந்தால், NYTDC இல் உங்களுக்கு ஒரு இடம் உள்ளது.">We're always looking for passionate individuals to help us build a stronger Tamil community. Whether you can help with events, education programs, or community outreach, there's a place for you at NYTDC.</p>
-                <div class="volunteer-areas">
-                    <div class="volunteer-area">
-                        <h4 data-en="Event Planning" data-ta="நிகழ்வு திட்டமிடல்">Event Planning</h4>
-                        <p data-en="Help organize cultural festivals, health fairs, and community gatherings" data-ta="கலாச்சார திருவிழாக்கள், சுகாதார கண்காட்சிகள் மற்றும் சமூக கூட்டங்களை ஏற்பாடு செய்ய உதவுங்கள்">Help organize cultural festivals, health fairs, and community gatherings</p>
-                    </div>
-                    <div class="volunteer-area">
-                        <h4 data-en="Education & Arts" data-ta="கல்வி மற்றும் கலைகள்">Education & Arts</h4>
-                        <p data-en="Support Tamil language classes and classical performing arts programs" data-ta="தமிழ் மொழி வகுப்புகள் மற்றும் பாரம்பரிய கலை திட்டங்களை ஆதரிக்கவும்">Support Tamil language classes and classical performing arts programs</p>
-                    </div>
-                    <div class="volunteer-area">
-                        <h4 data-en="Community Outreach" data-ta="சமூக விரிவாக்கம்">Community Outreach</h4>
-                        <p data-en="Connect with Tamil families and help grow our network across New York" data-ta="தமிழ் குடும்பங்களுடன் இணைந்து நியூயார்க் முழுவதும் எங்கள் வலையமைப்பை வளர உதவுங்கள்">Connect with Tamil families and help grow our network across New York</p>
-                    </div>
-                </div>
-                <a href="https://docs.google.com/forms/d/1HRLhydGGj_WWrBPImJDC9gsDjFWU0cbE5LxVUhdUXqc" class="btn btn-primary" data-en="Sign Up to Volunteer" data-ta="தொண்டு செய்ய பதிவு செய்யவும்">Sign Up to Volunteer</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Resources Section -->
-    <section class="section section-resources" id="resources">
-        <div class="container">
-            <h2 class="section-title" data-en="Resources" data-ta="வளங்கள்">Resources</h2>
-            <div class="resources-grid">
-                <div class="resource-card">
-                    <div class="resource-icon">📄</div>
-                    <h3 class="resource-title" data-en="NYTDC Constitution" data-ta="NYTDC அரசியலமைப்பு">NYTDC Constitution</h3>
-                    <p class="resource-description" data-en="Our founding document outlining the organization's structure and principles" data-ta="அமைப்பின் அமைப்பு மற்றும் கொள்கைகளை விவரிக்கும் எங்கள் அடிப்படை ஆவணம்">Our founding document outlining the organization's structure and principles</p>
-                    <div class="resource-actions">
-                        <!-- <a href="#" class="btn btn-secondary btn-small" data-en="Preview" data-ta="முன்னோட்டம்">Preview</a> -->
-                        <a href="Constitution.pdf" class="btn btn-primary btn-small" download data-en="Download PDF" data-ta="PDF பதிவிறக்கம்">Download PDF</a>
-                    </div>
-                </div>
-                <div class="resource-card">
-                    <div class="resource-icon">📋</div>
-                    <h3 class="resource-title" data-en="Official Bylaws" data-ta="அதிகாரப்பூர்வ விதிகள்">Official Bylaws</h3>
-                    <p class="resource-description" data-en="Detailed governance rules and operational procedures" data-ta="விரிவான ஆட்சி விதிகள் மற்றும் செயல்பாட்டு நடைமுறைகள்">Detailed governance rules and operational procedures</p>
-                    <div class="resource-actions">
-                        <!-- <a href="BYLAWS.pdf" class="btn btn-secondary btn-small" data-en="Preview" data-ta="முன்னோட்டம்">Preview</a> -->
-                        <a href="BYLAWS.pdf" class="btn btn-primary btn-small" download data-en="Download PDF" data-ta="PDF பதிவிறக்கம்">Download PDF</a>
-                    </div>
-                </div>
-                <div class="resource-card">
-                    <div class="resource-icon">📖</div>
-                    <h3 class="resource-title" data-en="NYTDC Brochure" data-ta="NYTDC விளம்பரப் பிரசுரம்">NYTDC Brochure</h3>
-                    <p class="resource-description" data-en="Learn more about our programs, events, and how to get involved" data-ta="எங்கள் திட்டங்கள், நிகழ்வுகள் மற்றும் எவ்வாறு பங்கேற்பது என்பதை மேலும் அறியவும்">Learn more about our programs, events, and how to get involved</p>
-                    <div class="resource-actions">
-                        <!-- <a href="#" class="btn btn-secondary btn-small" data-en="Preview" data-ta="முன்னோட்டம்">Preview</a> -->
-                        <a href="brochure.pdf" class="btn btn-primary btn-small" download data-en="Download PDF" data-ta="PDF பதிவிறக்கம்">Download PDF</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+    </main>
 
     <!-- Footer -->
-    <footer class="footer">
+    <footer class="site-footer">
         <div class="container">
-            <div class="footer-content">
+            <div class="footer-grid">
                 <div class="footer-brand">
-                    <!-- <span class="footer-logo">NYTDC</span> -->
-                    <img src="logo.png" alt="NYTDC Logo" class="footer-logo-image">
-                    <p class="footer-mission" data-en="Uniting Tamils in NYC Through Culture, Education, and Community." data-ta="பண்பாடு, கல்வி, சமூக ஒற்றுமை மூலம் நியூயார்க் நகரத் தமிழர்களை ஒன்றிணைப்பது">Uniting Tamils in NYC Through Culture, Education, and Community.</p>
+                    <img src="logo.png" alt="NYTDC logo" class="footer-logo">
+                    <p data-en="Uniting Tamils in NYC through culture, education, and community." data-ta="பண்பாடு, கல்வி, சமூக ஒற்றுமை மூலம் நியூயார்க் நகரத் தமிழர்களை ஒன்றிணைப்பது">Uniting Tamils in NYC through culture, education, and community.</p>
+                    <div class="footer-social">
+                        <a href="https://www.instagram.com/nytdcofficial" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 100 12.4 6.2 6.2 0 000-12.4zM12 16a4 4 0 110-8 4 4 0 010 8zm6.4-11.8a1.4 1.4 0 100 2.9 1.4 1.4 0 000-2.9z"/></svg>
+                        </a>
+                        <a href="https://www.facebook.com/nytdcofficial" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.09 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.69.24 2.69.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.09 24 18.1 24 12.07z"/></svg>
+                        </a>
+                    </div>
                 </div>
-                <div class="footer-links">
-                    <h4 data-en="Quick Links" data-ta="விரைவு இணைப்புகள்">Quick Links</h4>
+
+                <div class="footer-col">
+                    <h4 data-en="Explore" data-ta="ஆராயுங்கள்">Explore</h4>
                     <ul>
                         <li><a href="#about" data-en="About" data-ta="பற்றி">About</a></li>
-                        <li><a href="#mission" data-en="Mission" data-ta="நோக்கம்">Mission</a></li>
                         <li><a href="#events" data-en="Events" data-ta="நிகழ்வுகள்">Events</a></li>
-                        <li><a href="#get-involved" data-en="Get Involved" data-ta="பங்கேற்க">Get Involved</a></li>
                         <li><a href="#resources" data-en="Resources" data-ta="வளங்கள்">Resources</a></li>
                     </ul>
                 </div>
-                <div class="footer-contact">
-                    <h4 data-en="Contact Us" data-ta="எங்களை தொடர்பு கொள்ளவும்">Contact Us</h4>
-                    <p class="footer-email">
-                        <a href="mailto:tamildevelopmentcouncil&#64;gmail&#46;com">tamildevelopmentcouncil&#64;gmail&#46;com</a>
-                    </p>
-                    <div class="footer-social">
-                        <a href="https://www.instagram.com/nytdcofficial" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-                            </svg>
-                        </a>
-                        <a href="https://www.facebook.com/nytdcofficial" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
-                            </svg>
-                        </a>
-                    </div>
+
+                <div class="footer-col">
+                    <h4 data-en="Get involved" data-ta="பங்கேற்க">Get involved</h4>
+                    <ul>
+                        <li><a href="#membership" data-en="Become a member" data-ta="உறுப்பினராகுங்கள்">Become a member</a></li>
+                        <li><a href="#get-involved" data-en="Volunteer" data-ta="தொண்டு">Volunteer</a></li>
+                        <li><a href="#get-involved" data-en="Become a sponsor" data-ta="நிதி அனுசரணையாளர்">Become a sponsor</a></li>
+                        <li><a href="#donate" data-en="Donate" data-ta="நன்கொடை">Donate</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4 data-en="Documents" data-ta="ஆவணங்கள்">Documents</h4>
+                    <ul>
+                        <li><a href="Constitution.pdf" download data-en="Constitution" data-ta="அரசியலமைப்பு">Constitution</a></li>
+                        <li><a href="BYLAWS.pdf" download data-en="Bylaws" data-ta="விதிகள்">Bylaws</a></li>
+                        <li><a href="brochure.pdf" download data-en="Brochure" data-ta="பிரசுரம்">Brochure</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4 data-en="Contact" data-ta="தொடர்புக்கு">Contact</h4>
+                    <ul>
+                        <li><a href="mailto:tamildevelopmentcouncil@gmail.com">tamildevelopmentcouncil@gmail.com</a></li>
+                        <li class="footer-muted">New York Tamil Development Council</li>
+                    </ul>
+                    <nav class="footer-bottom-links" aria-label="Additional links">
+                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSe9v205w0OZX4X367OZwwSD_2cbiysIBCMOcVqTgno7dGQueg/viewform">Community Organization & Group Collaboration Application</a>
+                    </nav>
                 </div>
             </div>
+
             <div class="footer-bottom">
                 <p data-en="NYTDC is a registered 501(c)(3) nonprofit organization" data-ta="NYTDC ஒரு பதிவு செய்யப்பட்ட 501(c)(3) இலாப நோக்கமற்ற அமைப்பாகும்">NYTDC is a registered 501(c)(3) nonprofit organization</p>
-                <p class="footer-copyright">&copy; 2025 New York Tamil Development Council. All rights reserved.</p>
+                <p class="footer-muted">EIN: [41-2707988]</p>
+                <p class="footer-muted">&copy; 2026 New York Tamil Development Council. All rights reserved.</p>
             </div>
         </div>
     </footer>
 
+    <script src="events.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
